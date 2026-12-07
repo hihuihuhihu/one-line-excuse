@@ -15,13 +15,16 @@ def main() -> None:
     try:
         os.makedirs("/output", exist_ok=True)
         path = "/output/entry.txt"
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(LINE)
     except OSError:
         # Local run without a writable /output (the grader mounts it).
         os.makedirs("output", exist_ok=True)
-        with open("output/entry.txt", "w", encoding="utf-8") as f:
-            f.write(LINE)
+        path = "output/entry.txt"
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(LINE)
+    # Fail loudly instead of silently writing the wrong line.
+    with open(path, encoding="utf-8") as f:
+        assert f.read() == LINE, "entry.txt does not match the excuse"
+    print(f"wrote {len(LINE)} chars to {path}")
 
 if __name__ == "__main__":
     main()
